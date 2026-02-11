@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "MovieFlex",
-    "slug": "mobile_movie_app",
+    "slug": "movieflex",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/logo.png",
@@ -42,6 +42,13 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
-    }
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "b542d82f-3888-4568-9745-fc224b405e7a"
+      }
+    },
+    "owner": "ariarzg"
   }
 }
