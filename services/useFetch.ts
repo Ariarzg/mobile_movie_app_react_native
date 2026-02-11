@@ -11,10 +11,8 @@ const useFetch = <T>(fetchFunction: () => Promise<T>, autoFetch = true) => {
       setError(null);
 
       const result = await fetchFunction();
-
       setData(result);
     } catch (err) {
-      // @ts-ignore
       setError(err instanceof Error ? err : new Error("An error occurred"));
     } finally {
       setLoading(false);
@@ -23,14 +21,15 @@ const useFetch = <T>(fetchFunction: () => Promise<T>, autoFetch = true) => {
 
   const reset = () => {
     setData(null);
-    setLoading(false);
     setError(null);
+    setLoading(false);
   };
 
   useEffect(() => {
     if (autoFetch) {
       fetchData();
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return { data, loading, error, refetch: fetchData, reset };
